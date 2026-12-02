@@ -1,0 +1,23 @@
+# Dependabot configuration.
+# Docs: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates
+version: 2
+
+updates:
+  # GitHub Actions: third-party actions are pinned to a commit SHA
+  # (docs-company ADR-267 Am.2, rule 9). A SHA pin never moves on its own, so
+  # without this entry the pins freeze. One grouped PR a week covers every
+  # action bump.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 3
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "deps(actions)"
+    groups:
+      actions:
+        patterns:
+          - "*"
